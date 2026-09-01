@@ -1,0 +1,11 @@
+import type {Category,Expense,Store} from './types';
+export const labels:Record<Category,string>={transportation:'Transportation',food:'Food',extra:'Extra'};
+export const zh:Record<Category,string>={transportation:'交通',food:'吃',extra:'额外'};
+export const defaults:Store={version:1,expenses:[],quickAdds:[{id:'q1',label:'公交',amount:2,category:'transportation',subcategory:'公交车'},{id:'q2',label:'午餐',amount:22,category:'food',subcategory:'午餐'},{id:'q3',label:'咖啡',amount:13,category:'food',subcategory:'咖啡'}],settings:{budget:2000,workdays:[1,2,3,4,5],theme:'system',subcategories:{transportation:['公交车','网约公交','地铁','打车','共享单车','火车','其他'],food:['早餐','午餐','晚餐','咖啡','奶茶','零食','聚餐','其他'],extra:['购物','娱乐','生活用品','社交','订阅','临时支出','其他']}}};
+export const money=(n:number)=>`¥${n.toLocaleString('zh-CN',{minimumFractionDigits:n%1?1:2,maximumFractionDigits:2})}`;
+export const localDate=(d=new Date())=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
+export const isWorkday=(date:string,days:number[])=>days.includes(new Date(`${date}T12:00:00`).getDay());
+export const sum=(xs:Expense[])=>xs.reduce((a,e)=>a+e.amount,0);
+export const monthKey=(date:string)=>date.slice(0,7);
+export const daysInMonth=(y:number,m:number)=>new Date(y,m+1,0).getDate();
+export const monthWorkdays=(date:string,days:number[])=>{const d=new Date(`${date}T12:00:00`),y=d.getFullYear(),m=d.getMonth();return Array.from({length:daysInMonth(y,m)},(_,i)=>localDate(new Date(y,m,i+1))).filter(x=>isWorkday(x,days))};
